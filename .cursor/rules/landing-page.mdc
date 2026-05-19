@@ -1,0 +1,34 @@
+---
+description: Cleo PT marketing site — static HTML landing page only
+alwaysApply: true
+---
+
+# Cleo landing page (source of truth)
+
+This repo is the **Cleo PT marketing landing page**. Work only in the established static site—do not scaffold Next.js, React, or other frameworks unless the user explicitly asks to migrate.
+
+## Stack
+
+- **Primary file:** `Cleo.html` — single-file HTML with embedded CSS and JS
+- **Deploy entry:** `index.html` — must match `Cleo.html` (Netlify serves `/` from `index.html`)
+- **Assets:** `uploads/` for images referenced by the page
+- **Hosting:** [https://cleo-pt.netlify.app](https://cleo-pt.netlify.app) via `netlify.toml` (`publish = "."`)
+
+## Workflow
+
+1. Edit `Cleo.html` for all copy, layout, styles, and behavior.
+2. After meaningful changes, sync to deploy: `cp Cleo.html index.html` (or keep both files identical before commit).
+3. Push to `main` on `isuckplshelpmetestimony/cleo-pt.com` for Netlify auto-deploy.
+
+## Do not
+
+- Reintroduce the old Next.js app, component folders, or build tooling without explicit request
+- Add npm/package.json unless the user asks for a build step
+- Replace the page with cropped mockup PNGs as the shipped UI—prefer coded HTML/CSS
+- Edit only `index.html` and leave `Cleo.html` stale
+
+## Design context
+
+- Fonts: Lora (serif), DM Sans (sans) via Google Fonts in `Cleo.html`
+- Tokens and visual language align with the Cleo design system (`cleo-ds.netlify.app`) when relevant
+- Keep changes minimal and focused on the user’s request
