@@ -41,14 +41,14 @@
   nav.nav{background:var(--bg);padding:24px 0;position:sticky;top:0;z-index:50;transition:box-shadow 200ms ease, background 200ms ease}
   nav.nav.scrolled{box-shadow:0 1px 0 var(--rule);background:rgba(245,243,240,0.92);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px)}
   .nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .nav-links{display:flex;align-items:center;gap:32px}
-  .nav-links a{font-family:'DM Sans',sans-serif;font-weight:400;font-size:0.9375rem;color:var(--midnight);position:relative;padding:4px 0;transition:color 150ms ease}
-  .nav-links a:hover{color:var(--slate)}
-  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--midnight);transform:scaleX(0);transform-origin:left;transition:transform 200ms ease-out}
-  .nav-links a:hover::after{transform:scaleX(1)}
-  .nav-right{display:flex;align-items:center;gap:20px}
-  .nav-signin{font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.9375rem;color:var(--midnight);transition:color 150ms ease}
-  .nav-signin:hover{color:var(--slate)}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-link{font-family:'DM Sans',sans-serif;font-weight:400;font-size:0.9375rem;color:var(--midnight);background:none;border:0;padding:4px 0;cursor:default;position:relative;line-height:1.4;transition:color 150ms ease}
+  .nav-link:hover{color:var(--slate)}
+  .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--midnight);transform:scaleX(0);transform-origin:left;transition:transform 200ms ease-out}
+  .nav-link:hover::after{transform:scaleX(1)}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .nav-cta.btn{padding:10px 20px;font-size:0.9375rem}
+  .nav-brand{background:none;border:0;padding:0;cursor:default}
   .nav-burger{display:none;width:24px;height:24px;align-items:center;justify-content:center;color:var(--midnight)}
   .wordmark{font-family:'Lora',serif;font-weight:400;font-size:1.5rem;color:var(--midnight);letter-spacing:-0.01em}
   .wordmark .dot{color:var(--amber)}
@@ -84,11 +84,84 @@
   .demo-card{
     max-width:680px;margin:0 auto;background:#FAF9F7;color:var(--midnight);
     border-radius:16px;padding:40px;box-shadow:0 8px 40px rgba(0,0,0,0.25);
-    position:relative;min-height:360px;
+    position:relative;min-height:360px;overflow:hidden;
   }
-  .demo-state{position:absolute;inset:40px;transition:opacity 600ms ease-in-out;opacity:0;pointer-events:none;display:flex;flex-direction:column;gap:18px}
-  .demo-state.active{opacity:1;pointer-events:auto}
-  .demo-state .ui-label.top{margin-bottom:4px}
+  .demo-watch{
+    display:flex;align-items:center;gap:8px;margin-bottom:14px;
+    font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.6875rem;
+    letter-spacing:0.08em;text-transform:uppercase;color:var(--steel);
+  }
+  .demo-pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0;animation:demoPulse 1.4s ease-in-out infinite}
+  @keyframes demoPulse{0%,100%{opacity:0.35;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+  .demo-ui{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+  .demo-ui-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .demo-ui-title{font-weight:500;font-size:0.9375rem;color:var(--midnight)}
+  .demo-ui-sub{font-size:0.75rem;color:var(--steel);margin-top:2px}
+  .demo-chip{font-size:0.6875rem;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--fog);color:var(--steel);border:1px solid var(--rule)}
+  .demo-tabs{display:flex;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:6px;flex-wrap:wrap}
+  .demo-tabs .tab{font-size:0.75rem;color:var(--steel);padding-bottom:6px;margin-bottom:-7px;border-bottom:2px solid transparent}
+  .demo-tabs .tab.on{color:var(--midnight);font-weight:500;border-bottom-color:var(--midnight)}
+  .demo-tabs .tab.s-on{color:var(--midnight);font-weight:500;border-bottom-color:var(--amber)}
+  .demo-cpt-row{display:flex;flex-wrap:wrap;gap:6px}
+  .demo-cpt{font-size:0.6875rem;background:var(--fog);border:1px solid var(--rule);border-radius:4px;padding:4px 8px;color:var(--slate)}
+  .demo-cpt strong{font-weight:500;color:var(--midnight)}
+  .demo-note-wrap{position:relative;min-height:108px}
+  .demo-note-after{position:absolute;inset:0;opacity:0;transition:opacity 500ms ease}
+  #demoCard[data-phase="ready"] .demo-note-before{opacity:0;pointer-events:none}
+  #demoCard[data-phase="ready"] .demo-note-after{opacity:1}
+  .demo-warn{transition:opacity 400ms ease,max-height 400ms ease,margin 400ms ease,padding 400ms ease}
+  #demoCard[data-phase="ready"] .demo-warn{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin:0;overflow:hidden}
+  .demo-status-line{font-size:0.8125rem;color:var(--steel);min-height:1.35em;line-height:1.45}
+  .demo-status-line strong{font-weight:500;color:var(--midnight)}
+  #demoCard[data-phase="ready"] .demo-status-line{color:var(--green);font-weight:500}
+  #demoCard[data-phase="ready"] .demo-status-line strong{color:var(--green)}
+  .demo-action-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:40px;position:relative}
+  .demo-btn{
+    font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.875rem;
+    padding:10px 18px;border-radius:8px;border:1px solid transparent;
+    transition:opacity 350ms ease,transform 120ms ease;
+  }
+  .demo-btn-check{background:var(--slate);color:var(--cream);position:relative}
+  .demo-btn-check::after{
+    content:'';position:absolute;inset:-4px;border-radius:10px;border:2px solid var(--amber);
+    opacity:0;pointer-events:none;transition:opacity 300ms ease;
+  }
+  #demoCard[data-phase="idle"] .demo-btn-check::after,
+  #demoCard[data-phase="approach"] .demo-btn-check::after{opacity:1;animation:checkRing 1.2s ease-in-out infinite}
+  @keyframes checkRing{0%,100%{opacity:0.3}50%{opacity:1}}
+  #demoCard[data-phase="click"] .demo-btn-check{transform:scale(0.96)}
+  #demoCard[data-phase="checking"] .demo-btn-check{opacity:0.55}
+  #demoCard[data-phase="checking"] .demo-btn-check::after{display:none}
+  .demo-btn-busy{display:none}
+  #demoCard[data-phase="checking"] .demo-btn-label{display:none}
+  #demoCard[data-phase="checking"] .demo-btn-busy{display:inline}
+  .demo-btn-ready{
+    background:var(--green);color:#fff;opacity:0;transform:scale(0.96);
+    position:absolute;right:0;
+  }
+  #demoCard[data-phase="ready"] .demo-btn-check{opacity:0}
+  #demoCard[data-phase="ready"] .demo-btn-ready{opacity:1;transform:scale(1)}
+  .demo-typing{display:none;margin-right:auto}
+  #demoCard[data-phase="checking"] .demo-typing{display:inline-flex}
+  #demoCard[data-phase="checking"] .demo-note-before .note-body{opacity:0.55}
+  .demo-steps{display:flex;justify-content:center;gap:6px;padding-top:4px}
+  .demo-step{width:6px;height:6px;border-radius:50%;background:var(--rule);transition:background 300ms ease,transform 300ms ease}
+  .demo-step.on{background:var(--amber);transform:scale(1.15)}
+  .demo-cursor{
+    position:absolute;z-index:20;pointer-events:none;width:22px;height:28px;
+    left:46%;top:58%;
+    transition:left 0.55s cubic-bezier(0.4,0,0.2,1),top 0.55s cubic-bezier(0.4,0,0.2,1),opacity 0.35s ease,transform 0.12s ease;
+    filter:drop-shadow(0 1px 2px rgba(15,31,48,0.2));
+  }
+  #demoCard[data-phase="idle"] .demo-cursor{left:42%;top:54%}
+  #demoCard[data-phase="approach"] .demo-cursor{left:74%;top:80%}
+  #demoCard[data-phase="click"] .demo-cursor{left:76%;top:82%;transform:scale(0.9)}
+  #demoCard[data-phase="checking"] .demo-cursor{left:74%;top:80%;opacity:0.45}
+  #demoCard[data-phase="ready"] .demo-cursor{left:68%;top:80%}
+  @media (prefers-reduced-motion:reduce){
+    .demo-pulse-dot,.demo-btn-check::after{animation:none}
+    .demo-cursor,.demo-note-after,.demo-btn,.demo-warn{transition:none}
+  }
 
   .note-box{border-radius:6px;padding:16px;background:var(--card)}
   .note-box.risk{border-left:3px solid var(--risk);background:var(--risk-bg-2)}
@@ -137,12 +210,15 @@
 
   /* FEATURE CARDS */
   .features{background:var(--bg);padding:88px 0}
-  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .feature-card{background:var(--card);border-radius:12px;box-shadow:0 2px 16px rgba(15,31,48,0.07);overflow:hidden;display:flex;flex-direction:column}
-  .fc-top{padding:20px;display:flex;flex-direction:column;gap:14px}
-  .fc-bottom{padding:20px;border-top:1px solid var(--rule)}
-  .fc-bottom h3{font-family:'Lora',serif;font-weight:400;font-size:1.125rem;line-height:1.35;color:var(--midnight);margin-bottom:8px}
-  .fc-bottom p{font-size:1rem;color:var(--steel);line-height:1.55}
+  .features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+  .feature-column{display:flex;flex-direction:column;gap:20px}
+  .fc-copy h3{font-family:'Lora',serif;font-weight:400;font-size:1.25rem;line-height:1.35;color:var(--midnight);margin-bottom:10px}
+  .fc-copy p{font-size:1rem;color:var(--steel);line-height:1.55;max-width:36ch}
+  .feature-card{background:var(--fogalt);border-radius:12px;box-shadow:0 2px 16px rgba(15,31,48,0.07);overflow:hidden;width:100%;height:440px}
+  .fc-emr{display:flex;height:100%;min-height:0}
+  .fc-main{flex:1;min-width:0;width:100%;padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:var(--fogalt)}
+  .fc-greet{font-family:'Lora',serif;font-size:1rem;color:var(--midnight);line-height:1.2;letter-spacing:-0.01em}
+  .fc-date{font-size:0.6875rem;color:var(--steel)}
 
   /* EMR shared chrome */
   .emr-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -151,10 +227,19 @@
   .emr-chips{display:flex;gap:6px}
   .emr-chip{display:inline-flex;align-items:center;gap:5px;font-size:0.6875rem;color:var(--midnight);padding:5px 8px;border:1px solid var(--rule);border-radius:6px;background:#fff;line-height:1}
   .emr-chip.active{background:var(--midnight);color:var(--cream);border-color:var(--midnight)}
+  .emr-chip.warn{background:var(--risk-bg);color:var(--risk);border-color:#f1d5c1}
+  .emr-chip.draft{background:#fff8ec;color:var(--amber);border-color:#e8c99a}
   .emr-chip svg{width:11px;height:11px;flex:none}
+  .emr-meta{font-size:0.6875rem;color:var(--steel);line-height:1.4}
+  .emr-alert{font-size:0.6875rem;color:var(--risk);background:var(--risk-bg);border:1px solid #f1d5c1;border-radius:6px;padding:8px 10px;line-height:1.4}
+  .cleo-nudge{font-size:0.75rem;color:var(--midnight);background:#fff8ec;border:1px solid #e8c99a;border-left:3px solid var(--amber);border-radius:6px;padding:10px 10px;line-height:1.45}
+  .cleo-nudge strong{font-weight:500;color:var(--midnight)}
+  .doc-status{font-size:0.6875rem;color:var(--steel);padding:6px 0;border-top:1px dashed var(--rule);margin-top:2px}
+  .doc-status.pending{color:var(--amber)}
   .emr-tabs{display:flex;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:6px;flex-wrap:wrap}
   .emr-tabs .tab{font-size:0.8125rem;color:var(--steel);padding-bottom:6px;margin-bottom:-7px;border-bottom:2px solid transparent;cursor:default}
   .emr-tabs .tab.active{color:var(--midnight);font-weight:500;border-bottom-color:var(--midnight)}
+  .emr-tabs .tab.subjective-active{color:var(--midnight);font-weight:500;border-bottom-color:var(--amber)}
   .emr-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0}
   .emr-range{font-size:0.75rem;color:var(--midnight);display:flex;align-items:center;gap:8px}
   .emr-range .arrow{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:4px;color:var(--steel);font-size:0.625rem}
@@ -162,20 +247,26 @@
   .seg span{font-size:0.6875rem;padding:5px 8px;color:var(--steel);background:#fff;line-height:1}
   .seg span.on{background:var(--midnight);color:var(--cream)}
 
-  /* Card 1 — calendar */
-  .cal-greet{display:flex;flex-direction:column;gap:2px}
-  .cal-greet .g1{font-weight:500;color:var(--midnight);font-size:0.9375rem}
-  .cal-greet .g2{font-size:0.8125rem;color:var(--steel)}
-  .week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0}
-  .week-strip .day{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
-  .week-strip .dow{font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.5625rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--steel)}
-  .week-strip .dn{font-size:0.75rem;color:var(--steel);width:22px;height:22px;line-height:22px;border-radius:50%;font-variant-numeric:tabular-nums}
-  .week-strip .day.today .dn{background:var(--slate);color:var(--cream);font-weight:500}
-  .week-strip .day.today .dow{color:var(--midnight)}
-  .appts{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .appt-col{display:flex;flex-direction:column;gap:4px;min-height:40px}
-  .appt{background:#fff;color:var(--midnight);font-size:0.625rem;line-height:1.2;border-radius:4px;padding:5px 6px;font-weight:500;border:1px solid var(--rule);border-left:3px solid var(--slate)}
-  .appts .appt-col:nth-child(2) .appt{background:var(--slate);color:var(--cream);border-color:var(--slate);border-left-color:#1a2f45}
+  /* Card 1 — Cleo calendar (dashboard ref) */
+  .cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .cal-month-label{font-weight:500;font-size:0.75rem;color:var(--midnight)}
+  .cal-nav-btn{font-size:0.625rem;color:var(--steel);padding:2px 5px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+  .cal-today{font-size:0.5625rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--midnight);padding:4px 7px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+  .cal-panel{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px}
+  .cal-dow-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .cal-dow{font-size:0.5rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--steel)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;flex:1}
+  .cal-cell{min-height:26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:3px 1px 2px;border-radius:4px;font-size:0.5625rem;color:var(--steel);position:relative;line-height:1}
+  .cal-cell.muted{opacity:0.35}
+  .cal-cell.today{background:var(--midnight);color:var(--cream);font-weight:500}
+  .cal-cell .cal-appt{font-size:0.5rem;color:var(--midnight);margin-top:1px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .cal-cell.today .cal-appt{color:var(--cream);opacity:0.9}
+  .cal-legend{font-size:0.5625rem;color:var(--steel);display:flex;align-items:center;gap:6px;margin-top:2px}
+  .cal-legend .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  .cal-toolbar-left,.cal-toolbar-right{display:flex;align-items:center;gap:4px}
+  .cal-toolbar-right{gap:6px}
+  .claims-panel{flex:1;min-height:0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:0 8px;display:flex;flex-direction:column}
+  .claims-panel .claims-table{flex:1}
 
   /* Card 2 — SOAP */
   .soap-head{font-weight:500;color:var(--midnight);font-size:0.9375rem}
@@ -201,6 +292,42 @@
   .doc-bullets li{font-size:0.8125rem;color:var(--steel);line-height:1.5;padding-left:14px;position:relative}
   .doc-bullets li::before{content:"—";position:absolute;left:0;color:var(--steel)}
   .doc-example{font-style:italic;font-size:0.8125rem;color:var(--steel);line-height:1.5;border-left:2px solid var(--rule);padding-left:8px}
+  .fc-chart{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;overflow:hidden;min-height:0}
+  .fc-chart-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;display:flex;flex-direction:column;gap:12px}
+  .fc-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .fc-chart-title{font-family:'Lora',serif;font-size:0.9375rem;color:var(--midnight);line-height:1.3}
+  .fc-chart-sub{font-size:0.6875rem;color:var(--steel);margin-top:4px;line-height:1.4}
+  .doc-pill-row{display:flex;flex-wrap:wrap;gap:6px}
+  .doc-pill.dark{background:var(--midnight);color:var(--cream);border-color:var(--midnight)}
+  .doc-capture-box{background:var(--fogalt);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:0.75rem;color:var(--steel);line-height:1.5}
+  .doc-capture-box .ui-label{display:block;margin-bottom:6px}
+  .fc-main--doc{padding:14px}
+  .fc-main--doc .fc-chart{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px 12px 10px;gap:10px}
+  .fc-main--doc .emr-tabs{margin-top:0;padding-bottom:6px;gap:10px;flex-shrink:0}
+  .fc-main--doc .emr-tabs .tab{font-size:0.6875rem;padding-bottom:6px}
+  .fc-main--doc .fc-chart-scroll{flex:0 0 auto;overflow:visible;min-height:unset;gap:8px;padding-top:0}
+  .fc-main--doc .doc-eyebrow{font-size:0.9375rem;margin:0}
+  .fc-main--doc .doc-section{margin:0;padding:0;border:0}
+  .fc-main--doc .doc-heading{font-size:0.8125rem;margin:0}
+  .fc-main--doc .soap-body{font-size:0.75rem;line-height:1.45;margin:0}
+  .fc-main--doc .cleo-nudge{margin:0;padding:8px 10px;font-size:0.6875rem;line-height:1.4}
+  .fc-main--doc .doc-pill-row{gap:5px}
+  .fc-main--doc .doc-pill{font-size:0.5625rem;padding:2px 7px}
+  .fc-main--doc .fc-chart-head{flex-shrink:0}
+
+  /* Card 3 — billing / patients metrics ref */
+  .metric-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .metric-mini{border-radius:8px;padding:8px 9px;display:flex;flex-direction:column;gap:2px;min-height:52px}
+  .metric-mini .lbl{font-size:0.5rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;line-height:1.2}
+  .metric-mini .num{font-family:'Lora',serif;font-size:1.125rem;line-height:1.1}
+  .metric-mini.green{background:#e8f5ec;color:var(--green)}
+  .metric-mini.green .lbl,.metric-mini.green .num{color:var(--green)}
+  .metric-mini.rose{background:#fce8e8;color:var(--risk)}
+  .metric-mini.rose .lbl,.metric-mini.rose .num{color:var(--risk)}
+  .metric-mini.amber{background:#fef6e8;color:#9a6b12}
+  .metric-mini.amber .lbl,.metric-mini.amber .num{color:#9a6b12}
+  .metric-mini.violet{background:#f0ecfa;color:#5b4d8a}
+  .metric-mini.violet .lbl,.metric-mini.violet .num{color:#5b4d8a}
 
   /* Card 3 — billing */
   .rev-head{font-weight:500;color:var(--midnight);font-size:0.9375rem}
@@ -217,7 +344,7 @@
   .stat .num{font-family:'Lora',serif;font-weight:400;font-size:1.5rem;color:var(--midnight);line-height:1.1}
   .stat.green .num{color:var(--green)}
   .stat .lbl{font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.625rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--steel);margin-top:4px}
-  .claims-table{display:grid;grid-template-columns:1.2fr 0.9fr 1fr 0.8fr;gap:0 10px;align-items:center;font-size:0.75rem}
+  .claims-table{display:grid;grid-template-columns:1.2fr 0.9fr 1fr 0.8fr;gap:0 10px;align-items:center;font-size:0.75rem;flex:1;align-content:start}
   .claims-table .h{font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.5625rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--steel);padding:6px 0 6px;border-bottom:1px solid var(--rule)}
   .claims-table .row{display:contents}
   .claims-table .cell{color:var(--midnight);padding:7px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
@@ -227,6 +354,9 @@
   .pill.paid{background:var(--green-bg);color:var(--green);border:1px solid #cbe3d5}
   .pill.sub{background:#eaf1fb;color:var(--slate);border:1px solid #d6e0ec}
   .pill.denied{background:var(--risk-bg);color:var(--risk);border:1px solid #f1d5c1}
+  .pill.review{background:var(--risk-bg);color:var(--risk);border:1px solid #f1d5c1}
+  .pill.pending{background:#fff8ec;color:var(--amber);border:1px solid #e8c99a}
+  .claims-table .cell.flagged{font-weight:500}
   .denied{color:var(--risk);font-weight:500}
 
   .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border:1px solid var(--rule);border-radius:8px;padding:8px;background:#fff}
@@ -282,29 +412,32 @@
   .pagination .pd.active{background:var(--midnight)}
 
   /* DENIAL PREVENTION */
-  .denial{background:var(--bg);padding:100px 0}
-  .denial .head{text-align:center;max-width:560px;margin:0 auto 56px}
-  .denial .head h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(2.25rem,4vw,3.5rem);line-height:1.15;letter-spacing:-0.01em;color:var(--midnight);margin-top:12px}
-  .denial .head .sh{font-size:clamp(1.1rem,2vw,1.375rem);line-height:1.5;color:var(--steel);margin-top:20px;max-width:500px;margin-left:auto;margin-right:auto}
-  .denial-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
-  .dark-card{background:var(--midnight);border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column}
-  .dark-card .illo{height:55%;min-height:320px;width:100%;display:block}
-  .dark-card .dc-body{padding:40px;display:flex;flex-direction:column;gap:14px}
-  .dark-card h3{font-family:'Lora',serif;font-weight:400;color:var(--cream);font-size:1.75rem;line-height:1.2}
-  .dark-card p{color:var(--steel);font-size:1rem;line-height:1.55}
+  .denial{background:var(--bg);padding:56px 0 64px}
+  .denial .head{text-align:center;max-width:520px;margin:0 auto 28px}
+  .denial .head h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.15;letter-spacing:-0.01em;color:var(--midnight);margin-top:8px}
+  .denial .head .sh{font-size:1rem;line-height:1.45;color:var(--steel);margin-top:12px;max-width:460px;margin-left:auto;margin-right:auto}
+  .denial-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .dark-card{background:var(--midnight);border-radius:12px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .dark-card .illo{height:168px;min-height:0;width:100%;display:block;flex-shrink:0}
+  .dark-card .dc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
+  .dark-card h3{font-family:'Lora',serif;font-weight:400;color:var(--cream);font-size:1.25rem;line-height:1.25}
+  .dark-card p{color:var(--steel);font-size:0.875rem;line-height:1.45}
 
-  .right-stack{display:flex;flex-direction:column;gap:16px}
-  .review-card{background:var(--card);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px}
-  .down-arrow{text-align:center;color:var(--steel);font-size:1.25rem;line-height:1;margin:0;padding:4px 0}
-  .bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .stat-card{background:var(--card);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
-  .stat-card .big{font-family:'Lora',serif;font-weight:400;font-size:2.5rem;color:var(--midnight);line-height:1.05}
-  .stat-card .p1{font-size:1rem;color:var(--midnight)}
-  .stat-card .p2{font-size:0.9rem;color:var(--steel)}
-  .quote-card{background:var(--midnight);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
-  .quote-card .oq{font-family:'Lora',serif;font-weight:400;font-size:2rem;color:var(--cream);line-height:1}
-  .quote-card .qt{font-family:'Lora',serif;font-weight:400;font-size:1.125rem;color:var(--cream);line-height:1.4}
-  .quote-card .qa{font-size:0.8125rem;color:var(--steel)}
+  .right-stack{display:flex;flex-direction:column;gap:12px}
+  .denial .review-card{background:var(--card);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .denial .down-arrow{text-align:center;color:var(--steel);font-size:1rem;line-height:1;margin:0;padding:2px 0}
+  .denial .bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .denial .stat-card{background:var(--card);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+  .denial .stat-card .big{font-family:'Lora',serif;font-weight:400;font-size:1.75rem;color:var(--midnight);line-height:1.05}
+  .denial .stat-card .p1{font-size:0.875rem;color:var(--midnight);line-height:1.35}
+  .denial .stat-card .p2{font-size:0.8125rem;color:var(--steel);line-height:1.35}
+  .denial .quote-card{background:var(--midnight);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+  .denial .quote-card .oq{font-family:'Lora',serif;font-weight:400;font-size:1.5rem;color:var(--cream);line-height:1}
+  .denial .quote-card .qt{font-family:'Lora',serif;font-weight:400;font-size:0.9375rem;color:var(--cream);line-height:1.35}
+  .denial .quote-card .qa{font-size:0.75rem;color:var(--steel);line-height:1.35}
+  .denial .note-box{padding:12px}
+  .denial .note-body{font-size:0.8125rem;line-height:1.45}
+  .denial .footnote{font-size:0.8125rem;line-height:1.45;margin:0}
 
   /* FINAL CTA */
   .final{background:var(--midnight);min-height:75vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:120px 32px;text-align:center}
@@ -338,34 +471,36 @@
   @media (max-width: 768px){
     .hero{padding:64px 0 72px}
     .nav-links{display:none}
-    .nav-signin{display:none}
+    .nav-cta{display:none}
     .features-grid{grid-template-columns:1fr}
+    .feature-card{height:400px}
     .denial-grid{grid-template-columns:1fr}
-    .dark-card .illo{min-height:240px}
+    .dark-card .illo{height:140px}
     .footer-row{justify-content:center;text-align:center}
-    .demo-card{padding:28px}
-    .demo-state{inset:28px}
-    .demo-card{min-height:420px}
+    .demo-card{padding:28px;min-height:400px}
+    #demoCard[data-phase="approach"] .demo-cursor,
+    #demoCard[data-phase="click"] .demo-cursor,
+    #demoCard[data-phase="checking"] .demo-cursor,
+    #demoCard[data-phase="ready"] .demo-cursor{left:68%;top:78%}
     .testimonials{padding:72px 0}
-    .denial{padding:72px 0}
+    .denial{padding:48px 0}
   }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="nav" data-screen-label="01 Nav">
+<nav class="nav" data-screen-label="01 Nav" aria-label="Primary">
   <div class="container nav-row">
-    <span class="wordmark">Cleo<span class="dot">·</span></span>
+    <button type="button" class="nav-brand wordmark" aria-label="Cleo home">Cleo<span class="dot">·</span></button>
     <div class="nav-links">
-      <a href="#features">Product</a>
-      <a href="#demo">How it works</a>
-      <a href="#denial">Denial prevention</a>
-      <a href="#stories">Stories</a>
+      <button type="button" class="nav-link">Products</button>
+      <button type="button" class="nav-link">About</button>
+      <button type="button" class="nav-link">FAQ</button>
+      <button type="button" class="nav-link">Pricing</button>
     </div>
     <div class="nav-right">
-      <a href="#" class="nav-signin">Sign in</a>
-      <a href="#" class="btn btn-ghost">Talk to us.</a>
+      <button type="button" class="btn btn-ghost nav-cta">Talk to us</button>
     </div>
   </div>
 </nav>
@@ -498,43 +633,62 @@
 <!-- DEMO BAND -->
 <section id="demo" class="demo-band reveal" data-screen-label="03 Demo">
   <div class="container">
-    <div class="demo-card" id="demoCard">
-      <!-- State 1 -->
-      <div class="demo-state active" data-state="1">
-        <div class="ui-label top">Before Cleo</div>
-        <div class="note-box risk">
-          <div class="note-head">
-            <span class="lhs">Original Note</span>
-            <span class="rhs-risk">Denial risk ⚠</span>
+    <div class="demo-card" id="demoCard" data-phase="idle">
+      <p class="demo-watch"><span class="demo-pulse-dot" aria-hidden="true"></span> Watch — the check runs on its own</p>
+      <div class="demo-ui">
+        <div class="demo-ui-head">
+          <div>
+            <div class="demo-ui-title">Daily note · James K.</div>
+            <div class="demo-ui-sub">Mon, May 18 · SOAP · Sunrise PT</div>
           </div>
-          <div class="note-body">Patient tolerated treatment well and performed exercises as instructed.</div>
+          <span class="demo-chip">Draft</span>
         </div>
-        <div class="warn-band">This phrasing may signal maintenance care to insurers.</div>
+        <div class="demo-tabs" aria-hidden="true">
+          <span class="tab on">Full</span>
+          <span class="tab s-on">Subjective</span>
+          <span class="tab">CPT &amp; modifiers</span>
+        </div>
+        <div class="demo-cpt-row" aria-hidden="true">
+          <span class="demo-cpt"><strong>97110</strong> Therapeutic exercise</span>
+          <span class="demo-cpt"><strong>GP</strong> Plan of care</span>
+        </div>
+        <div class="demo-note-wrap">
+          <div class="note-box risk demo-note-before">
+            <div class="note-head">
+              <span class="lhs">S — Subjective</span>
+              <span class="rhs-risk demo-risk-tag">Denial risk ⚠</span>
+            </div>
+            <div class="note-body">Patient tolerated treatment well and performed exercises as instructed.</div>
+          </div>
+          <div class="note-box clean demo-note-after" aria-hidden="true">
+            <div class="note-head">
+              <span class="lhs">S — Subjective</span>
+              <span class="rhs-clean">Clean ✓</span>
+            </div>
+            <div class="note-body">Patient required 25% verbal cueing for scapular stabilization during eccentric loading to prevent impingement.</div>
+          </div>
+        </div>
+        <div class="warn-band demo-warn">This phrasing may signal maintenance care to insurers.</div>
+        <p class="demo-status-line" id="demoStatus">SOAP open — click <strong>Check note</strong> before you sign.</p>
+        <div class="demo-action-row">
+          <div class="typing demo-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+          <button type="button" class="demo-btn demo-btn-check" tabindex="-1" aria-hidden="true">
+            <span class="demo-btn-label">Check note</span>
+            <span class="demo-btn-busy">Checking…</span>
+          </button>
+          <button type="button" class="demo-btn demo-btn-ready" tabindex="-1" aria-hidden="true">Ready to submit ✓</button>
+        </div>
+        <div class="demo-steps" aria-hidden="true">
+          <span class="demo-step on" data-step="0"></span>
+          <span class="demo-step" data-step="1"></span>
+          <span class="demo-step" data-step="2"></span>
+          <span class="demo-step" data-step="3"></span>
+        </div>
       </div>
-      <!-- State 2 -->
-      <div class="demo-state" data-state="2">
-        <div class="ui-label top">Cleo is reviewing</div>
-        <div class="note-box muted">
-          <div class="note-head">
-            <span class="lhs">Original Note</span>
-            <span class="rhs-risk">Denial risk ⚠</span>
-          </div>
-          <div class="note-body">Patient tolerated treatment well and performed exercises as instructed.</div>
-        </div>
-        <div class="typing"><span></span><span></span><span></span></div>
-        <div style="font-size:0.875rem;color:var(--steel)">Checking against denial patterns…</div>
-      </div>
-      <!-- State 3 -->
-      <div class="demo-state" data-state="3">
-        <div class="ui-label top">After Cleo</div>
-        <div class="note-box clean">
-          <div class="note-head">
-            <span class="lhs">Cleo Revision</span>
-            <span class="rhs-clean">Clean ✓</span>
-          </div>
-          <div class="note-body">Patient required 25% verbal cueing for scapular stabilization during eccentric loading to prevent impingement.</div>
-        </div>
-        <div class="footnote">The first phrasing signals maintenance care. The second documents skilled intervention. Insurers see the difference.</div>
+      <div class="demo-cursor" aria-hidden="true">
+        <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 2L4 22L8.5 17.5L12 24L14.5 22.5L11 16L17 16L4 2Z" fill="#0F1F30" stroke="#F5EBD6" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
       </div>
     </div>
     <p class="demo-caption">No note leaves without being checked.</p>
@@ -578,127 +732,127 @@
 <section id="features" class="features reveal" data-screen-label="05 Features">
   <div class="container features-grid">
     <!-- CARD 1: SCHEDULING -->
-    <article class="feature-card stagger">
-      <div class="fc-top">
-        <div class="emr-bar">
-          <div>
-            <div class="emr-title">Good morning, Dr. Mitchell</div>
-            <div class="emr-sub">Monday, May 18th, 2026</div>
-          </div>
-          <span class="emr-chip active">Today</span>
-        </div>
-        <div class="week-strip">
-          <div class="day"><div class="dow">Sun</div><div class="dn">17</div></div>
-          <div class="day today"><div class="dow">Mon</div><div class="dn">18</div></div>
-          <div class="day"><div class="dow">Tue</div><div class="dn">19</div></div>
-          <div class="day"><div class="dow">Wed</div><div class="dn">20</div></div>
-          <div class="day"><div class="dow">Thu</div><div class="dn">21</div></div>
-          <div class="day"><div class="dow">Fri</div><div class="dn">22</div></div>
-          <div class="day"><div class="dow">Sat</div><div class="dn">23</div></div>
-        </div>
-        <div class="appts">
-          <div class="appt-col"></div>
-          <div class="appt-col">
-            <div class="appt">James K. · L. Shoulder</div>
-            <div class="appt">Michael T. · Back</div>
-          </div>
-          <div class="appt-col">
-            <div class="appt">Sarah M. · R. Knee</div>
-          </div>
-          <div class="appt-col">
-            <div class="appt">James K. · L. Shoulder</div>
-            <div class="appt">David L. · Ankle</div>
-          </div>
-          <div class="appt-col"></div>
-          <div class="appt-col">
-            <div class="appt">Emily R. · Hand</div>
-          </div>
-          <div class="appt-col">
-            <div class="appt">James K. · L. Shoulder</div>
-          </div>
-        </div>
-      </div>
-      <div class="fc-bottom">
+    <div class="feature-column stagger">
+      <div class="fc-copy">
         <h3>Your schedule stays clean without touching it.</h3>
         <p>Daily changes handle themselves before they turn into an hour of cleanup after clinic closes.</p>
       </div>
-    </article>
+      <article class="feature-card">
+        <div class="fc-emr">
+          <div class="fc-main">
+            <div class="fc-greet">Good afternoon, Dr. Mitchell</div>
+            <div class="fc-date">Sunrise Physical Therapy · Mon, May 18, 2026</div>
+            <div class="cal-toolbar">
+              <div class="cal-toolbar-left">
+                <span class="cal-nav-btn">‹</span>
+                <span class="cal-month-label">May 2026</span>
+                <span class="cal-nav-btn">›</span>
+              </div>
+              <div class="cal-toolbar-right">
+                <div class="seg"><span>Day</span><span>Week</span><span class="on">Month</span></div>
+                <span class="cal-today">Today</span>
+              </div>
+            </div>
+            <div class="cal-panel">
+              <div class="cal-dow-row">
+                <span class="cal-dow">S</span><span class="cal-dow">M</span><span class="cal-dow">T</span><span class="cal-dow">W</span><span class="cal-dow">T</span><span class="cal-dow">F</span><span class="cal-dow">S</span>
+              </div>
+              <div class="cal-grid">
+                <span class="cal-cell muted">27</span><span class="cal-cell muted">28</span><span class="cal-cell muted">29</span><span class="cal-cell muted">30</span><span class="cal-cell">1</span><span class="cal-cell">2</span><span class="cal-cell">3</span>
+                <span class="cal-cell">4</span><span class="cal-cell">5</span><span class="cal-cell">6</span><span class="cal-cell">7</span><span class="cal-cell">8</span><span class="cal-cell">9</span><span class="cal-cell">10</span>
+                <span class="cal-cell">11</span><span class="cal-cell">12</span><span class="cal-cell">13</span><span class="cal-cell">14</span><span class="cal-cell">15</span><span class="cal-cell">16</span><span class="cal-cell">17</span>
+                <span class="cal-cell today">18<span class="cal-appt">9:00 James</span></span><span class="cal-cell">19</span><span class="cal-cell">20</span><span class="cal-cell">21</span><span class="cal-cell">22</span><span class="cal-cell">23</span><span class="cal-cell">24</span>
+                <span class="cal-cell">25</span><span class="cal-cell">26</span><span class="cal-cell">27</span><span class="cal-cell">28</span><span class="cal-cell">29</span><span class="cal-cell">30</span><span class="cal-cell">31</span>
+              </div>
+            </div>
+            <p class="cal-legend"><span class="dot"></span> 2 unsigned notes · Cleo synced 2:14 PM</p>
+          </div>
+        </div>
+      </article>
+    </div>
 
     <!-- CARD 2: DOCUMENTATION -->
-    <article class="feature-card stagger">
-      <div class="fc-top">
-        <div class="emr-bar">
-          <div>
-            <div class="emr-title">At a glance</div>
-            <div class="emr-sub">Note #4821 · Initial Eval</div>
-          </div>
-          <span class="emr-chip active">Save</span>
-        </div>
-        <div class="emr-tabs">
-          <span class="tab">Overview</span>
-          <span class="tab full">Full</span>
-          <span class="tab">Subjective</span>
-          <span class="tab">Objective</span>
-          <span class="tab">Assessment</span>
-        </div>
-        <div class="doc-section">
-          <div class="doc-eyebrow">S — Subjective</div>
-          <div class="doc-pill">Pain · Symptoms · History</div>
-        </div>
-        <div class="soap-body">Patient reports sharp pain (7/10) in left shoulder during overhead reach. Symptoms started 4 days ago after lifting heavy boxes.</div>
-        <div class="soap-capture">
-          <span class="ui-label">What to capture</span>
-          <div class="line">— Key facts the patient reports</div>
-          <div class="line">— Context (when/where/how often)</div>
-          <div class="line">— Impact on function and goals</div>
-        </div>
-      </div>
-      <div class="fc-bottom">
+    <div class="feature-column stagger">
+      <div class="fc-copy">
         <h3>Your evenings stop belonging to unfinished notes.</h3>
         <p>SOAP notes are done before your last patient leaves — not after.</p>
       </div>
-    </article>
+      <article class="feature-card">
+        <div class="fc-emr">
+          <div class="fc-main fc-main--doc">
+            <div class="fc-chart">
+              <div class="fc-chart-head">
+                <div>
+                  <div class="fc-chart-title">Initial eval · James K.</div>
+                  <div class="fc-chart-sub">Mon, May 18, 2026 · Autosaved 2:14 PM</div>
+                </div>
+                <span class="emr-chip draft">Draft</span>
+              </div>
+              <div class="emr-tabs">
+                <span class="tab">Full</span>
+                <span class="tab subjective-active">Subjective</span>
+                <span class="tab">Objective</span>
+              </div>
+              <div class="fc-chart-scroll">
+                <div class="doc-eyebrow">At a glance</div>
+                <div class="doc-pill-row">
+                  <span class="doc-pill dark">Full</span>
+                  <span class="doc-pill">Episode story</span>
+                  <span class="doc-pill">Pain · Symptoms</span>
+                </div>
+                <div class="doc-heading">S — Subjective</div>
+                <p class="soap-body">7/10 pain with overhead reach and dressing. Onset 4 days ago after lifting; goal is rec league volleyball without night pain.</p>
+                <div class="cleo-nudge"><strong>Cleo</strong> — Add overhead limitation and skilled phrasing before sign.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
 
     <!-- CARD 3: REVENUE -->
-    <article class="feature-card stagger">
-      <div class="fc-top">
-        <div class="emr-bar">
-          <div>
-            <div class="emr-title">Revenue cycle</div>
-            <div class="emr-sub">Last 30 days</div>
-          </div>
-          <span class="emr-chip active">Live</span>
-        </div>
-        <div class="stat-row">
-          <div class="stat3">
-            <div class="lbl">Claims submitted</div>
-            <div class="num">142</div>
-            <div class="delta up">▲ 12%</div>
-          </div>
-          <div class="stat3">
-            <div class="lbl">Clean rate</div>
-            <div class="num">96%</div>
-            <div class="delta up">▲ 9%</div>
-          </div>
-          <div class="stat3">
-            <div class="lbl">Paid</div>
-            <div class="num green">$45,221</div>
-            <div class="delta up">▲ 18%</div>
-          </div>
-        </div>
-        <div class="claims-table">
-          <div class="h">Patient</div><div class="h">Payer</div><div class="h">Status</div><div class="h amt">Amount</div>
-          <div class="cell">James K.</div><div class="cell">BCBS</div><div class="cell"><span class="pill paid">Paid</span></div><div class="cell amt">$185.00</div>
-          <div class="cell">Sarah M.</div><div class="cell">Aetna</div><div class="cell"><span class="pill paid">Paid</span></div><div class="cell amt">$175.00</div>
-          <div class="cell">Michael T.</div><div class="cell">UHC</div><div class="cell"><span class="pill sub">Submitted</span></div><div class="cell amt">$210.00</div>
-          <div class="cell">Emily R.</div><div class="cell">BCBS</div><div class="cell"><span class="pill denied">Denied</span></div><div class="cell amt">$180.00</div>
-        </div>
-      </div>
-      <div class="fc-bottom">
+    <div class="feature-column stagger">
+      <div class="fc-copy">
         <h3>Billing issues get caught before they become appeals.</h3>
         <p>Claims go out clean the first time. Denials go down.</p>
       </div>
-    </article>
+      <article class="feature-card">
+        <div class="fc-emr">
+          <div class="fc-main">
+            <div class="fc-greet">Revenue cycle</div>
+            <div class="fc-date">Sunrise Physical Therapy · This week</div>
+            <p class="emr-alert">1 claim needs review — James K. · today’s visit</p>
+            <div class="metric-strip">
+              <div class="metric-mini rose">
+                <span class="lbl">Needs review</span>
+                <span class="num">1</span>
+              </div>
+              <div class="metric-mini green">
+                <span class="lbl">Submitted</span>
+                <span class="num">38</span>
+              </div>
+              <div class="metric-mini amber">
+                <span class="lbl">Clean rate</span>
+                <span class="num">94%</span>
+              </div>
+              <div class="metric-mini violet">
+                <span class="lbl">Paid this week</span>
+                <span class="num">$12.8k</span>
+              </div>
+            </div>
+            <div class="claims-panel">
+            <div class="claims-table">
+              <div class="h">Patient</div><div class="h">Payer</div><div class="h">Status</div><div class="h amt">Amount</div>
+              <div class="cell flagged">James K.</div><div class="cell">BCBS</div><div class="cell"><span class="pill review">Review</span></div><div class="cell amt">$195</div>
+              <div class="cell">Sarah M.</div><div class="cell">Aetna</div><div class="cell"><span class="pill paid">Paid</span></div><div class="cell amt">$175</div>
+              <div class="cell">Michael T.</div><div class="cell">UHC</div><div class="cell"><span class="pill sub">Submitted</span></div><div class="cell amt">$210</div>
+              <div class="cell">Maria L.</div><div class="cell">Medicare</div><div class="cell"><span class="pill pending">Pending</span></div><div class="cell amt">$162</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -871,7 +1025,7 @@
             </div>
             <div class="note-body">Patient required 25% verbal cueing for scapular stabilization during eccentric loading to prevent impingement.</div>
           </div>
-          <p class="footnote">The first phrasing signals maintenance care. The second documents skilled intervention. Insurers see the difference. Cleo makes sure you write the second one.</p>
+          <p class="footnote">Maintenance-care phrasing vs. skilled intervention — Cleo makes sure you write the second one.</p>
         </div>
 
         <div class="bottom-row">
@@ -1119,20 +1273,35 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Demo card state machine — three states on loop with crossfade
+  // Demo card — SOAP chart, cursor clicks Check note, then Ready to submit
   (function () {
-    const states = document.querySelectorAll('#demoCard .demo-state');
-    if (!states.length) return;
-    const durations = [2500, 1800, 3000]; // ms per state (hold), 600ms crossfade overlapping
+    const card = document.getElementById('demoCard');
+    if (!card) return;
+    const statusEl = document.getElementById('demoStatus');
+    const steps = card.querySelectorAll('.demo-step');
+    const phases = [
+      { id: 'idle', duration: 2800, step: 0, status: 'SOAP open — click <strong>Check note</strong> before you sign.' },
+      { id: 'approach', duration: 1400, step: 0, status: 'Cursor moves to <strong>Check note</strong>…' },
+      { id: 'click', duration: 320, step: 1, status: 'Running Cleo check…' },
+      { id: 'checking', duration: 2400, step: 2, status: 'Checking against denial patterns…' },
+      { id: 'ready', duration: 3600, step: 3, status: 'Note is clean — <strong>ready for submission</strong>.' }
+    ];
     let idx = 0;
-    function advance() {
-      const next = (idx + 1) % states.length;
-      states[idx].classList.remove('active');
-      states[next].classList.add('active');
-      idx = next;
-      setTimeout(advance, durations[idx]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      card.dataset.phase = 'ready';
+      if (statusEl) statusEl.innerHTML = phases[4].status;
+      steps.forEach((s, n) => s.classList.toggle('on', n === 3));
+      return;
     }
-    setTimeout(advance, durations[idx]);
+    function tick() {
+      const p = phases[idx];
+      card.dataset.phase = p.id;
+      if (statusEl && p.status) statusEl.innerHTML = p.status;
+      steps.forEach((s, n) => s.classList.toggle('on', n === p.step));
+      idx = (idx + 1) % phases.length;
+      setTimeout(tick, p.duration);
+    }
+    tick();
   })();
 
   // Testimonial carousel — click avatar to swap quote, auto-advance every 5s
