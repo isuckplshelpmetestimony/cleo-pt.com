@@ -81,6 +81,9 @@
 
   /* DEMO BAND */
   .demo-band{background:var(--midnight);padding:80px 0;color:var(--cream)}
+  #demo .container{
+    display:flex;flex-direction:column;align-items:center;gap:48px;
+  }
   .demo-card{
     max-width:680px;margin:0 auto;background:#FAF9F7;color:var(--midnight);
     border-radius:16px;padding:40px;box-shadow:0 8px 40px rgba(0,0,0,0.25);
@@ -182,8 +185,9 @@
   @keyframes blink{0%,80%,100%{opacity:0.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
 
   .demo-caption{
-    margin:0 0 36px;text-align:center;font-family:'Lora',serif;font-weight:400;
-    color:var(--cream);font-size:1.375rem;line-height:1.4;
+    order:-1;width:100%;max-width:680px;margin:0;padding:0 8px;
+    text-align:center;font-family:'Lora',serif;font-weight:400;
+    color:var(--cream);font-size:clamp(2.1rem,3.6vw,2.7rem);line-height:1.2;letter-spacing:-0.01em;
   }
 
   /* PAYER BAND — logo loop */
@@ -477,6 +481,7 @@
     .denial-grid{grid-template-columns:1fr}
     .dark-card .illo{height:140px}
     .footer-row{justify-content:center;text-align:center}
+    #demo .container{gap:32px}
     .demo-card{padding:28px;min-height:400px}
     #demoCard[data-phase="approach"] .demo-cursor,
     #demoCard[data-phase="click"] .demo-cursor,
