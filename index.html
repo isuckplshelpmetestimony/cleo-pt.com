@@ -73,6 +73,52 @@
     font-size:clamp(1.1rem,2vw,1.375rem);line-height:1.5;color:var(--steel);
   }
   .hero .cta-wrap{margin-top:36px}
+  /* Hero — living clinic ambient loop (opacity + transform; works on SVG in all browsers) */
+  svg.hero-living.hero-anim-on .hero-window-glow{animation:heroWindowGlow 14s ease-in-out infinite}
+  @keyframes heroWindowGlow{
+    0%,100%{opacity:0}
+    42%,58%{opacity:0.42}
+  }
+  svg.hero-living.hero-anim-on .hero-plant-sway{
+    transform-origin:0 0;
+    animation:heroPlantSway 7s ease-in-out infinite;
+  }
+  @keyframes heroPlantSway{
+    0%,100%{transform:rotate(0deg)}
+    50%{transform:rotate(2.5deg)}
+  }
+  svg.hero-living.hero-anim-on .hero-paper-lift{
+    transform-origin:0 0;
+    animation:heroPaperLift 14s ease-in-out infinite;
+  }
+  @keyframes heroPaperLift{
+    0%,68%,100%{transform:translateY(0)}
+    34%{transform:translateY(-8px)}
+  }
+  svg.hero-living.hero-anim-on .hero-paper-flash{animation:heroPaperFlash 14s ease-in-out infinite}
+  @keyframes heroPaperFlash{
+    0%,28%,100%{opacity:0}
+    36%,44%{opacity:1}
+  }
+  svg.hero-living.hero-anim-on .hero-steam-wisp{
+    transform-box:fill-box;transform-origin:50% 100%;
+    animation:heroSteam 3.8s ease-in-out infinite;
+  }
+  svg.hero-living.hero-anim-on .hero-steam-wisp:nth-child(2){animation-delay:0.65s}
+  svg.hero-living.hero-anim-on .hero-steam-wisp:nth-child(3){animation-delay:1.3s}
+  @keyframes heroSteam{
+    0%{opacity:0;transform:translateY(10px)}
+    15%{opacity:0.7}
+    70%{opacity:0.35;transform:translateY(-22px)}
+    100%{opacity:0;transform:translateY(-32px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    svg.hero-living .hero-window-glow,
+    svg.hero-living .hero-plant-sway,
+    svg.hero-living .hero-paper-lift,
+    svg.hero-living .hero-paper-flash,
+    svg.hero-living .hero-steam-wisp{animation:none}
+  }
   .social-row{margin-top:28px;display:inline-flex;align-items:center;gap:14px;justify-content:center}
   .avatar-stack{display:flex}
   .avatar-stack svg{display:block;width:48px;height:48px;border-radius:50%;margin-left:-10px;border:2px solid var(--bg);background:var(--bg)}
@@ -512,7 +558,7 @@
 
 <!-- HERO -->
 <section class="hero reveal" data-screen-label="02 Hero">
-  <svg class="hero-bg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="hero-bg hero-living" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <!-- floor / wall separation (bottom band = floor) -->
     <rect x="0" y="540" width="1440" height="100" fill="#E8DCC8"/>
     <rect x="0" y="538" width="1440" height="2" fill="#D8CCB4"/>
@@ -541,7 +587,8 @@
       <!-- window outer frame -->
       <rect x="1080" y="160" width="280" height="310" fill="#2E4057"/>
       <!-- window pane (the light, replaces the sun/orb) -->
-      <rect x="1096" y="176" width="248" height="278" fill="#F5EBD6"/>
+      <rect class="hero-window-light" x="1096" y="176" width="248" height="278" fill="#F5EBD6"/>
+      <rect class="hero-window-glow" x="1096" y="176" width="248" height="278" fill="#FFE4A8" opacity="0" pointer-events="none"/>
       <!-- mullions -->
       <rect x="1096" y="313" width="248" height="6" fill="#2E4057"/>
       <rect x="1217" y="176" width="6" height="278" fill="#2E4057"/>
@@ -550,12 +597,16 @@
 
       <!-- potted plant in front of window -->
       <!-- leaves (drawn before pot so pot sits on top of stems) -->
-      <g>
-        <polygon points="1190,470 1206,420 1220,470" fill="#2E4057"/>
-        <polygon points="1208,470 1232,408 1248,470" fill="#1a2f45"/>
-        <polygon points="1232,470 1256,418 1268,470" fill="#2E4057"/>
-        <polygon points="1248,470 1276,430 1284,470" fill="#1a2f45"/>
-        <polygon points="1176,470 1188,432 1208,470" fill="#1a2f45"/>
+      <g transform="translate(1235 470)">
+        <g class="hero-plant-sway">
+          <g transform="translate(-1235 -470)">
+            <polygon points="1190,470 1206,420 1220,470" fill="#2E4057"/>
+            <polygon points="1208,470 1232,408 1248,470" fill="#1a2f45"/>
+            <polygon points="1232,470 1256,418 1268,470" fill="#2E4057"/>
+            <polygon points="1248,470 1276,430 1284,470" fill="#1a2f45"/>
+            <polygon points="1176,470 1188,432 1208,470" fill="#1a2f45"/>
+          </g>
+        </g>
       </g>
       <!-- pot -->
       <polygon points="1180,470 1290,470 1278,532 1192,532" fill="#2E4057"/>
@@ -569,7 +620,7 @@
       <ellipse cx="240" cy="546" rx="120" ry="5" fill="#1a2f45" opacity="0.1"/>
 
       <!-- stacked papers/folder on floor -->
-      <g transform="translate(150 488) rotate(-2)">
+      <g class="hero-paper-stack" transform="translate(150 488) rotate(-2)">
         <!-- bottom paper -->
         <rect x="0" y="38" width="120" height="14" rx="2" fill="#E8E5E1"/>
         <!-- mid paper -->
@@ -577,10 +628,17 @@
         <rect x="14" y="30" width="40" height="2" fill="#8C95A6"/>
         <rect x="14" y="34" width="60" height="2" fill="#8C95A6"/>
         <!-- top folder/clipboard -->
-        <rect x="2" y="0" width="120" height="28" rx="2" fill="#2E4057"/>
-        <rect x="46" y="-4" width="32" height="8" rx="2" fill="#1a2f45"/>
-        <rect x="14" y="10" width="44" height="3" fill="#F5EBD6"/>
-        <rect x="14" y="18" width="60" height="2" fill="#8C95A6"/>
+        <g transform="translate(62 14)">
+          <g class="hero-paper-lift">
+            <g transform="translate(-62 -14)">
+              <rect x="2" y="0" width="120" height="28" rx="2" fill="#2E4057"/>
+              <rect x="46" y="-4" width="32" height="8" rx="2" fill="#1a2f45"/>
+              <rect x="14" y="10" width="44" height="3" fill="#F5EBD6"/>
+              <rect x="14" y="18" width="60" height="2" fill="#8C95A6"/>
+              <rect class="hero-paper-flash" x="14" y="18" width="60" height="2" fill="#D4841A" opacity="0"/>
+            </g>
+          </g>
+        </g>
       </g>
 
       <!-- coffee cup beside the stack -->
@@ -599,9 +657,11 @@
         <!-- band on cup -->
         <rect x="-1" y="28" width="46" height="3" fill="#2E4057"/>
         <!-- steam wisps -->
-        <path d="M10 6 Q 14 0 10 -6 Q 6 -12 10 -18" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-        <path d="M22 4 Q 26 -2 22 -8 Q 18 -14 22 -20" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
-        <path d="M34 6 Q 38 0 34 -6 Q 30 -12 34 -16" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <g class="hero-steam">
+          <path class="hero-steam-wisp" d="M10 6 Q 14 0 10 -6 Q 6 -12 10 -18" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round"/>
+          <path class="hero-steam-wisp" d="M22 4 Q 26 -2 22 -8 Q 18 -14 22 -20" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round"/>
+          <path class="hero-steam-wisp" d="M34 6 Q 38 0 34 -6 Q 30 -12 34 -16" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round"/>
+        </g>
       </g>
     </g>
     <!-- (left wall left intentionally clean) -->
@@ -1265,6 +1325,14 @@
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+
+  // Hero living-clinic loop — enable SVG CSS animations (skip if reduced motion)
+  (function () {
+    const heroSvg = document.querySelector('svg.hero-living');
+    if (!heroSvg) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    heroSvg.classList.add('hero-anim-on');
   })();
 
   // IntersectionObserver reveal animations
