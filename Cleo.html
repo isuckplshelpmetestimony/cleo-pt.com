@@ -120,7 +120,6 @@
   .avatar-stack{display:flex}
   .avatar-stack svg{display:block;width:48px;height:48px;border-radius:50%;margin-left:-10px;border:2px solid var(--bg);background:var(--bg)}
   .avatar-stack svg:first-child{margin-left:0}
-  .social-row span{font-size:0.9375rem;color:var(--steel)}
 
   /* DEMO BAND */
   .demo-band{background:var(--midnight);padding:80px 0;color:var(--cream)}
@@ -515,21 +514,12 @@
 
   @media (max-width: 768px){
     .container{padding:0 20px}
-    .hero{
-      padding:40px 0 48px;
-      overflow-x:hidden;overflow-y:visible;
-    }
+    .hero{padding:48px 0 20px;overflow:hidden}
+    .hero .social-row{margin-top:20px}
     .hero-bg{
-      height:38%;top:auto;bottom:0;
-      opacity:0.5;
+      position:relative;inset:auto;width:100%;height:auto;
+      aspect-ratio:1440/500;margin-top:12px;
     }
-    .hero-inner{padding:0 4px;max-width:100%}
-    .hero h1{font-size:clamp(1.875rem,8.5vw,2.5rem);line-height:1.15}
-    .hero .subhead{margin-top:14px;font-size:1rem;line-height:1.45;max-width:100%}
-    .hero .cta-wrap{margin-top:20px}
-    .hero .cta-wrap .btn{font-size:0.9375rem;padding:11px 18px;line-height:1.35;max-width:100%;white-space:normal}
-    .social-row{margin-top:18px;flex-direction:column;gap:10px}
-    .social-row span{font-size:0.875rem;line-height:1.4;max-width:22rem}
     nav.nav{z-index:100;background:var(--bg)}
     nav.nav .container{padding:0 20px}
     .nav-row{position:relative;flex-wrap:nowrap}
@@ -547,12 +537,6 @@
     .demo-card{padding:28px;min-height:400px}
     .testimonials{padding:72px 0}
     .denial{padding:48px 0}
-  }
-  @media (max-width: 390px){
-    .hero{padding:32px 0 40px}
-    .hero h1{font-size:1.75rem}
-    .hero .cta-wrap .btn{font-size:0.875rem;padding:10px 16px}
-    .social-row span{font-size:0.8125rem}
   }
 </style>
 </head>
@@ -604,7 +588,21 @@
 
 <!-- HERO -->
 <section class="hero reveal" data-screen-label="02 Hero">
-  <svg class="hero-bg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <div class="hero-inner">
+    <h1 class="stagger">You didn't become a PT to chart.</h1>
+    <p class="subhead stagger">Cleo handles the documentation so you can focus on the patient in front of you.</p>
+    <div class="cta-wrap stagger">
+      <a href="#" class="btn btn-primary">See how Cleo can help you stay caught up.</a>
+    </div>
+    <div class="social-row stagger" aria-label="PTs using Cleo">
+      <div class="avatar-stack" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#F0E5D6"/><path d="M6 36 C 10 26, 38 26, 42 36 L 42 48 L 6 48 Z" fill="#2E4057"/><path d="M9 22 C 9 12, 39 12, 39 22 L 39 30 C 33 26, 15 26, 9 30 Z" fill="#1f1a14"/><circle cx="24" cy="26" r="11" fill="#C99670"/><circle cx="19.5" cy="26" r="1.1" fill="#1f1a14"/><circle cx="28.5" cy="26" r="1.1" fill="#1f1a14"/><path d="M21 31 Q24 33 27 31" stroke="#7a4f33" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#EAE2D2"/><path d="M6 36 C 10 26, 38 26, 42 36 L 42 48 L 6 48 Z" fill="#2E4057"/><circle cx="24" cy="26" r="11" fill="#E8C9A0"/><path d="M13 23 C 13 14, 35 14, 35 23 L 35 25 C 31 21, 17 21, 13 25 Z" fill="#5a3a22"/><circle cx="19.5" cy="26" r="1.1" fill="#1f1a14"/><circle cx="28.5" cy="26" r="1.1" fill="#1f1a14"/><path d="M21 31 Q24 33 27 31" stroke="#7a4f33" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#F0E5D6"/><path d="M6 36 C 10 26, 38 26, 42 36 L 42 48 L 6 48 Z" fill="#2E4057"/><path d="M12 22 C 12 14, 36 14, 36 22 L 36 24 L 24 22 L 12 24 Z" fill="#1a120a"/><circle cx="24" cy="26" r="11" fill="#8B5E3C"/><ellipse cx="35" cy="22" rx="4" ry="6" fill="#1a120a"/><circle cx="19.5" cy="26" r="1.1" fill="#1a120a"/><circle cx="28.5" cy="26" r="1.1" fill="#1a120a"/><path d="M21 31 Q24 33 27 31" stroke="#3a2515" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-bg" viewBox="0 140 1440 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <!-- floor / wall separation (bottom band = floor) -->
     <rect x="0" y="540" width="1440" height="100" fill="#E8DCC8"/>
     <rect x="0" y="538" width="1440" height="2" fill="#D8CCB4"/>
@@ -706,25 +704,6 @@
       <ellipse cx="1070" cy="531" rx="6" ry="11" fill="#E8DCC8"/>
     </g>
   </svg>
-
-  <div class="hero-inner">
-    <h1 class="stagger">You didn't become a PT to chart.</h1>
-    <p class="subhead stagger">Cleo handles the documentation so you can focus on the patient in front of you.</p>
-    <div class="cta-wrap stagger">
-      <a href="#" class="btn btn-primary">See how Cleo can help you stay caught up.</a>
-    </div>
-    <div class="social-row stagger">
-      <div class="avatar-stack" aria-hidden="true">
-        <!-- Maria: dark hair, medium skin, slate top -->
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#F0E5D6"/><path d="M6 36 C 10 26, 38 26, 42 36 L 42 48 L 6 48 Z" fill="#2E4057"/><path d="M9 22 C 9 12, 39 12, 39 22 L 39 30 C 33 26, 15 26, 9 30 Z" fill="#1f1a14"/><circle cx="24" cy="26" r="11" fill="#C99670"/><circle cx="19.5" cy="26" r="1.1" fill="#1f1a14"/><circle cx="28.5" cy="26" r="1.1" fill="#1f1a14"/><path d="M21 31 Q24 33 27 31" stroke="#7a4f33" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
-        <!-- James: light skin, short brown hair, slate clothing -->
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#EAE2D2"/><path d="M6 36 C 10 26, 38 26, 42 36 L 42 48 L 6 48 Z" fill="#2E4057"/><circle cx="24" cy="26" r="11" fill="#E8C9A0"/><path d="M13 23 C 13 14, 35 14, 35 23 L 35 25 C 31 21, 17 21, 13 25 Z" fill="#5a3a22"/><circle cx="19.5" cy="26" r="1.1" fill="#1f1a14"/><circle cx="28.5" cy="26" r="1.1" fill="#1f1a14"/><path d="M21 31 Q24 33 27 31" stroke="#7a4f33" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
-        <!-- Priya: dark skin, dark hair pulled back, slate clothing -->
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#F0E5D6"/><path d="M6 36 C 10 26, 38 26, 42 36 L 42 48 L 6 48 Z" fill="#2E4057"/><path d="M12 22 C 12 14, 36 14, 36 22 L 36 24 L 24 22 L 12 24 Z" fill="#1a120a"/><circle cx="24" cy="26" r="11" fill="#8B5E3C"/><ellipse cx="35" cy="22" rx="4" ry="6" fill="#1a120a"/><circle cx="19.5" cy="26" r="1.1" fill="#1a120a"/><circle cx="28.5" cy="26" r="1.1" fill="#1a120a"/><path d="M21 31 Q24 33 27 31" stroke="#3a2515" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
-      </div>
-      <span>Joined by PTs who stopped charting at home.</span>
-    </div>
-  </div>
 </section>
 
 <!-- DEMO BAND -->
