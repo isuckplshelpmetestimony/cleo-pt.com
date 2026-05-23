@@ -41,6 +41,7 @@
   nav.nav{background:var(--bg);padding:24px 0;position:sticky;top:0;z-index:50;transition:box-shadow 200ms ease, background 200ms ease}
   nav.nav.scrolled{box-shadow:0 1px 0 var(--rule);background:rgba(245,243,240,0.92);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px)}
   .nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .nav-start{display:flex;align-items:center;gap:12px;min-width:0}
   .nav-links{display:flex;align-items:center;gap:28px}
   .nav-link{font-family:'DM Sans',sans-serif;font-weight:400;font-size:0.9375rem;color:var(--midnight);background:none;border:0;padding:4px 0;cursor:default;position:relative;line-height:1.4;transition:color 150ms ease}
   .nav-link:hover{color:var(--slate)}
@@ -49,7 +50,49 @@
   .nav-right{display:flex;align-items:center;gap:16px}
   .nav-cta.btn{padding:10px 20px;font-size:0.9375rem}
   .nav-brand{background:none;border:0;padding:0;cursor:default}
-  .nav-burger{display:none;width:24px;height:24px;align-items:center;justify-content:center;color:var(--midnight)}
+  .nav-burger{
+    display:none;flex-shrink:0;width:44px;height:44px;align-items:center;justify-content:center;
+    color:var(--midnight);border:1px solid var(--rule);border-radius:8px;background:#fff;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .nav-burger svg{display:block;pointer-events:none}
+  .nav-burger .icon-close{display:none}
+  nav.nav.nav-open .nav-burger .icon-menu{display:none}
+  nav.nav.nav-open .nav-burger .icon-close{display:block}
+  .nav-backdrop{
+    display:none;position:fixed;inset:0;z-index:150;
+    background:rgba(15,31,48,0.45);border:0;padding:0;cursor:pointer;
+  }
+  body.nav-menu-open .nav-backdrop,
+  nav.nav.nav-open ~ .nav-backdrop{display:block}
+  .nav-sidebar{
+    position:fixed;top:0;left:0;bottom:0;z-index:160;
+    width:min(288px,88vw);background:var(--bg);
+    padding:20px 20px 28px;box-shadow:4px 0 32px rgba(15,31,48,0.14);
+    display:flex;flex-direction:column;gap:4px;
+    transform:translateX(-105%);transition:transform 280ms ease-out;
+    overflow-y:auto;overscroll-behavior:contain;visibility:visible;
+  }
+  body.nav-menu-open .nav-sidebar,
+  nav.nav.nav-open ~ .nav-sidebar,
+  .nav-sidebar.is-open{transform:translateX(0)}
+  body.nav-menu-open,
+  body:has(nav.nav.nav-open){overflow:hidden}
+  .nav-sidebar-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--rule);
+  }
+  .nav-sidebar-close{
+    width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--midnight);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .nav-sidebar .nav-link{
+    display:block;width:100%;text-align:left;padding:14px 0;font-size:1.0625rem;
+    border-bottom:1px solid var(--rule);cursor:pointer;
+  }
+  .nav-sidebar .nav-link:last-of-type{border-bottom:0}
+  .nav-sidebar .nav-cta-mobile{margin-top:16px;width:100%;text-align:center}
   .wordmark{font-family:'Lora',serif;font-weight:400;font-size:1.5rem;color:var(--midnight);letter-spacing:-0.01em}
   .wordmark .dot{color:var(--amber)}
   .btn{display:inline-block;font-family:'DM Sans',sans-serif;font-weight:500;font-size:17px;padding:12px 28px;border-radius:8px;border:1px solid transparent;transition:transform 150ms ease-out;line-height:1}
@@ -73,52 +116,6 @@
     font-size:clamp(1.1rem,2vw,1.375rem);line-height:1.5;color:var(--steel);
   }
   .hero .cta-wrap{margin-top:36px}
-  /* Hero — living clinic ambient loop (opacity + transform; works on SVG in all browsers) */
-  svg.hero-living.hero-anim-on .hero-window-glow{animation:heroWindowGlow 14s ease-in-out infinite}
-  @keyframes heroWindowGlow{
-    0%,100%{opacity:0}
-    42%,58%{opacity:0.42}
-  }
-  svg.hero-living.hero-anim-on .hero-plant-sway{
-    transform-origin:0 0;
-    animation:heroPlantSway 7s ease-in-out infinite;
-  }
-  @keyframes heroPlantSway{
-    0%,100%{transform:rotate(0deg)}
-    50%{transform:rotate(2.5deg)}
-  }
-  svg.hero-living.hero-anim-on .hero-paper-lift{
-    transform-origin:0 0;
-    animation:heroPaperLift 14s ease-in-out infinite;
-  }
-  @keyframes heroPaperLift{
-    0%,68%,100%{transform:translateY(0)}
-    34%{transform:translateY(-8px)}
-  }
-  svg.hero-living.hero-anim-on .hero-paper-flash{animation:heroPaperFlash 14s ease-in-out infinite}
-  @keyframes heroPaperFlash{
-    0%,28%,100%{opacity:0}
-    36%,44%{opacity:1}
-  }
-  svg.hero-living.hero-anim-on .hero-steam-wisp{
-    transform-box:fill-box;transform-origin:50% 100%;
-    animation:heroSteam 3.8s ease-in-out infinite;
-  }
-  svg.hero-living.hero-anim-on .hero-steam-wisp:nth-child(2){animation-delay:0.65s}
-  svg.hero-living.hero-anim-on .hero-steam-wisp:nth-child(3){animation-delay:1.3s}
-  @keyframes heroSteam{
-    0%{opacity:0;transform:translateY(10px)}
-    15%{opacity:0.7}
-    70%{opacity:0.35;transform:translateY(-22px)}
-    100%{opacity:0;transform:translateY(-32px)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    svg.hero-living .hero-window-glow,
-    svg.hero-living .hero-plant-sway,
-    svg.hero-living .hero-paper-lift,
-    svg.hero-living .hero-paper-flash,
-    svg.hero-living .hero-steam-wisp{animation:none}
-  }
   .social-row{margin-top:28px;display:inline-flex;align-items:center;gap:14px;justify-content:center}
   .avatar-stack{display:flex}
   .avatar-stack svg{display:block;width:48px;height:48px;border-radius:50%;margin-left:-10px;border:2px solid var(--bg);background:var(--bg)}
@@ -198,18 +195,16 @@
   .demo-step.on{background:var(--amber);transform:scale(1.15)}
   .demo-cursor{
     position:absolute;z-index:20;pointer-events:none;width:22px;height:28px;
-    left:46%;top:58%;
+    left:0;top:0;
     transition:left 0.55s cubic-bezier(0.4,0,0.2,1),top 0.55s cubic-bezier(0.4,0,0.2,1),opacity 0.35s ease,transform 0.12s ease;
+    transform-origin:4px 2px;
     filter:drop-shadow(0 1px 2px rgba(15,31,48,0.2));
   }
-  #demoCard[data-phase="idle"] .demo-cursor{left:42%;top:54%}
-  #demoCard[data-phase="approach"] .demo-cursor{left:74%;top:80%}
-  #demoCard[data-phase="click"] .demo-cursor{left:76%;top:82%;transform:scale(0.9)}
-  #demoCard[data-phase="checking"] .demo-cursor{left:74%;top:80%;opacity:0.45}
-  #demoCard[data-phase="ready"] .demo-cursor{left:68%;top:80%}
+  #demoCard[data-phase="checking"] .demo-cursor{opacity:0.45}
   @media (prefers-reduced-motion:reduce){
     .demo-pulse-dot,.demo-btn-check::after{animation:none}
     .demo-cursor,.demo-note-after,.demo-btn,.demo-warn{transition:none}
+    .nav-sidebar{transition:none}
   }
 
   .note-box{border-radius:6px;padding:16px;background:var(--card)}
@@ -519,9 +514,30 @@
   .reveal.in .stagger:nth-child(5){transition-delay:400ms}
 
   @media (max-width: 768px){
-    .hero{padding:64px 0 72px}
+    .container{padding:0 20px}
+    .hero{
+      padding:40px 0 48px;
+      overflow-x:hidden;overflow-y:visible;
+    }
+    .hero-bg{
+      height:38%;top:auto;bottom:0;
+      opacity:0.5;
+    }
+    .hero-inner{padding:0 4px;max-width:100%}
+    .hero h1{font-size:clamp(1.875rem,8.5vw,2.5rem);line-height:1.15}
+    .hero .subhead{margin-top:14px;font-size:1rem;line-height:1.45;max-width:100%}
+    .hero .cta-wrap{margin-top:20px}
+    .hero .cta-wrap .btn{font-size:0.9375rem;padding:11px 18px;line-height:1.35;max-width:100%;white-space:normal}
+    .social-row{margin-top:18px;flex-direction:column;gap:10px}
+    .social-row span{font-size:0.875rem;line-height:1.4;max-width:22rem}
+    nav.nav{z-index:100;background:var(--bg)}
+    nav.nav .container{padding:0 20px}
+    .nav-row{position:relative;flex-wrap:nowrap}
+    .nav-start{flex:1;min-width:0}
     .nav-links{display:none}
-    .nav-cta{display:none}
+    .nav-right{display:none}
+    .nav-burger{display:flex}
+    .nav-sidebar .nav-cta-mobile{display:inline-block}
     .features-grid{grid-template-columns:1fr}
     .feature-card{height:400px}
     .denial-grid{grid-template-columns:1fr}
@@ -529,12 +545,14 @@
     .footer-row{justify-content:center;text-align:center}
     #demo .container{gap:32px}
     .demo-card{padding:28px;min-height:400px}
-    #demoCard[data-phase="approach"] .demo-cursor,
-    #demoCard[data-phase="click"] .demo-cursor,
-    #demoCard[data-phase="checking"] .demo-cursor,
-    #demoCard[data-phase="ready"] .demo-cursor{left:68%;top:78%}
     .testimonials{padding:72px 0}
     .denial{padding:48px 0}
+  }
+  @media (max-width: 390px){
+    .hero{padding:32px 0 40px}
+    .hero h1{font-size:1.75rem}
+    .hero .cta-wrap .btn{font-size:0.875rem;padding:10px 16px}
+    .social-row span{font-size:0.8125rem}
   }
 </style>
 </head>
@@ -542,23 +560,51 @@
 
 <!-- NAV -->
 <nav class="nav" data-screen-label="01 Nav" aria-label="Primary">
-  <div class="container nav-row">
-    <button type="button" class="nav-brand wordmark" aria-label="Cleo home">Cleo<span class="dot">·</span></button>
-    <div class="nav-links">
-      <button type="button" class="nav-link">Products</button>
-      <button type="button" class="nav-link">About</button>
-      <button type="button" class="nav-link">FAQ</button>
-      <button type="button" class="nav-link">Pricing</button>
-    </div>
-    <div class="nav-right">
-      <button type="button" class="btn btn-ghost nav-cta">Talk to us</button>
+  <div class="container">
+    <div class="nav-row">
+      <div class="nav-start">
+        <button type="button" class="nav-burger" id="navBurgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMobileMenu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" class="nav-brand wordmark" aria-label="Cleo home">Cleo<span class="dot">·</span></button>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="nav-link">Products</button>
+        <button type="button" class="nav-link">About</button>
+        <button type="button" class="nav-link">FAQ</button>
+        <button type="button" class="nav-link">Pricing</button>
+      </div>
+      <div class="nav-right">
+        <button type="button" class="btn btn-ghost nav-cta">Talk to us</button>
+      </div>
     </div>
   </div>
 </nav>
+<button type="button" class="nav-backdrop" id="navBackdrop" hidden aria-label="Close menu"></button>
+<aside id="navMobileMenu" class="nav-sidebar" aria-label="Site menu" aria-hidden="true">
+  <div class="nav-sidebar-head">
+    <span class="wordmark">Cleo<span class="dot">·</span></span>
+    <button type="button" class="nav-sidebar-close" id="navSidebarClose" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" class="nav-link">Products</button>
+  <button type="button" class="nav-link">About</button>
+  <button type="button" class="nav-link">FAQ</button>
+  <button type="button" class="nav-link">Pricing</button>
+  <button type="button" class="btn btn-primary nav-cta-mobile">Talk to us</button>
+</aside>
 
 <!-- HERO -->
 <section class="hero reveal" data-screen-label="02 Hero">
-  <svg class="hero-bg hero-living" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="hero-bg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <!-- floor / wall separation (bottom band = floor) -->
     <rect x="0" y="540" width="1440" height="100" fill="#E8DCC8"/>
     <rect x="0" y="538" width="1440" height="2" fill="#D8CCB4"/>
@@ -587,8 +633,7 @@
       <!-- window outer frame -->
       <rect x="1080" y="160" width="280" height="310" fill="#2E4057"/>
       <!-- window pane (the light, replaces the sun/orb) -->
-      <rect class="hero-window-light" x="1096" y="176" width="248" height="278" fill="#F5EBD6"/>
-      <rect class="hero-window-glow" x="1096" y="176" width="248" height="278" fill="#FFE4A8" opacity="0" pointer-events="none"/>
+      <rect x="1096" y="176" width="248" height="278" fill="#F5EBD6"/>
       <!-- mullions -->
       <rect x="1096" y="313" width="248" height="6" fill="#2E4057"/>
       <rect x="1217" y="176" width="6" height="278" fill="#2E4057"/>
@@ -597,16 +642,12 @@
 
       <!-- potted plant in front of window -->
       <!-- leaves (drawn before pot so pot sits on top of stems) -->
-      <g transform="translate(1235 470)">
-        <g class="hero-plant-sway">
-          <g transform="translate(-1235 -470)">
-            <polygon points="1190,470 1206,420 1220,470" fill="#2E4057"/>
-            <polygon points="1208,470 1232,408 1248,470" fill="#1a2f45"/>
-            <polygon points="1232,470 1256,418 1268,470" fill="#2E4057"/>
-            <polygon points="1248,470 1276,430 1284,470" fill="#1a2f45"/>
-            <polygon points="1176,470 1188,432 1208,470" fill="#1a2f45"/>
-          </g>
-        </g>
+      <g>
+        <polygon points="1190,470 1206,420 1220,470" fill="#2E4057"/>
+        <polygon points="1208,470 1232,408 1248,470" fill="#1a2f45"/>
+        <polygon points="1232,470 1256,418 1268,470" fill="#2E4057"/>
+        <polygon points="1248,470 1276,430 1284,470" fill="#1a2f45"/>
+        <polygon points="1176,470 1188,432 1208,470" fill="#1a2f45"/>
       </g>
       <!-- pot -->
       <polygon points="1180,470 1290,470 1278,532 1192,532" fill="#2E4057"/>
@@ -620,7 +661,7 @@
       <ellipse cx="240" cy="546" rx="120" ry="5" fill="#1a2f45" opacity="0.1"/>
 
       <!-- stacked papers/folder on floor -->
-      <g class="hero-paper-stack" transform="translate(150 488) rotate(-2)">
+      <g transform="translate(150 488) rotate(-2)">
         <!-- bottom paper -->
         <rect x="0" y="38" width="120" height="14" rx="2" fill="#E8E5E1"/>
         <!-- mid paper -->
@@ -628,17 +669,10 @@
         <rect x="14" y="30" width="40" height="2" fill="#8C95A6"/>
         <rect x="14" y="34" width="60" height="2" fill="#8C95A6"/>
         <!-- top folder/clipboard -->
-        <g transform="translate(62 14)">
-          <g class="hero-paper-lift">
-            <g transform="translate(-62 -14)">
-              <rect x="2" y="0" width="120" height="28" rx="2" fill="#2E4057"/>
-              <rect x="46" y="-4" width="32" height="8" rx="2" fill="#1a2f45"/>
-              <rect x="14" y="10" width="44" height="3" fill="#F5EBD6"/>
-              <rect x="14" y="18" width="60" height="2" fill="#8C95A6"/>
-              <rect class="hero-paper-flash" x="14" y="18" width="60" height="2" fill="#D4841A" opacity="0"/>
-            </g>
-          </g>
-        </g>
+        <rect x="2" y="0" width="120" height="28" rx="2" fill="#2E4057"/>
+        <rect x="46" y="-4" width="32" height="8" rx="2" fill="#1a2f45"/>
+        <rect x="14" y="10" width="44" height="3" fill="#F5EBD6"/>
+        <rect x="14" y="18" width="60" height="2" fill="#8C95A6"/>
       </g>
 
       <!-- coffee cup beside the stack -->
@@ -657,11 +691,9 @@
         <!-- band on cup -->
         <rect x="-1" y="28" width="46" height="3" fill="#2E4057"/>
         <!-- steam wisps -->
-        <g class="hero-steam">
-          <path class="hero-steam-wisp" d="M10 6 Q 14 0 10 -6 Q 6 -12 10 -18" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round"/>
-          <path class="hero-steam-wisp" d="M22 4 Q 26 -2 22 -8 Q 18 -14 22 -20" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round"/>
-          <path class="hero-steam-wisp" d="M34 6 Q 38 0 34 -6 Q 30 -12 34 -16" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round"/>
-        </g>
+        <path d="M10 6 Q 14 0 10 -6 Q 6 -12 10 -18" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M22 4 Q 26 -2 22 -8 Q 18 -14 22 -20" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+        <path d="M34 6 Q 38 0 34 -6 Q 30 -12 34 -16" fill="none" stroke="#8C95A6" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
       </g>
     </g>
     <!-- (left wall left intentionally clean) -->
@@ -1315,24 +1347,67 @@
 </footer>
 
 <script>
-  // Sticky nav shadow on scroll
+  // Sticky nav shadow on scroll + mobile menu
   (function () {
     const nav = document.querySelector('nav.nav');
+    const burger = document.getElementById('navBurgerBtn');
+    const panel = document.getElementById('navMobileMenu');
+    const backdrop = document.getElementById('navBackdrop');
+    const sidebarClose = document.getElementById('navSidebarClose');
     if (!nav) return;
+
     const onScroll = () => {
       if (window.scrollY > 8) nav.classList.add('scrolled');
       else nav.classList.remove('scrolled');
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-  })();
 
-  // Hero living-clinic loop — enable SVG CSS animations (skip if reduced motion)
-  (function () {
-    const heroSvg = document.querySelector('svg.hero-living');
-    if (!heroSvg) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    heroSvg.classList.add('hero-anim-on');
+    if (!burger || !panel || !backdrop) return;
+
+    function setMenuOpen(open) {
+      if (open) {
+        document.body.classList.add('nav-menu-open');
+        nav.classList.add('nav-open');
+        panel.classList.add('is-open');
+        panel.removeAttribute('aria-hidden');
+        backdrop.removeAttribute('hidden');
+      } else {
+        document.body.classList.remove('nav-menu-open');
+        nav.classList.remove('nav-open');
+        panel.classList.remove('is-open');
+        panel.setAttribute('aria-hidden', 'true');
+        backdrop.setAttribute('hidden', '');
+      }
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    burger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setMenuOpen(!document.body.classList.contains('nav-menu-open'));
+    });
+
+    backdrop.addEventListener('click', function () {
+      setMenuOpen(false);
+    });
+
+    if (sidebarClose) {
+      sidebarClose.addEventListener('click', function () {
+        setMenuOpen(false);
+      });
+    }
+
+    panel.querySelectorAll('.nav-link, .nav-cta-mobile').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setMenuOpen(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
   })();
 
   // IntersectionObserver reveal animations
@@ -1352,6 +1427,9 @@
     if (!card) return;
     const statusEl = document.getElementById('demoStatus');
     const steps = card.querySelectorAll('.demo-step');
+    const cursor = card.querySelector('.demo-cursor');
+    const btnCheck = card.querySelector('.demo-btn-check');
+    const btnReady = card.querySelector('.demo-btn-ready');
     const phases = [
       { id: 'idle', duration: 2800, step: 0, status: 'SOAP open — click <strong>Check note</strong> before you sign.' },
       { id: 'approach', duration: 1400, step: 0, status: 'Cursor moves to <strong>Check note</strong>…' },
@@ -1360,21 +1438,68 @@
       { id: 'ready', duration: 3600, step: 3, status: 'Note is clean — <strong>ready for submission</strong>.' }
     ];
     let idx = 0;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      card.dataset.phase = 'ready';
-      if (statusEl) statusEl.innerHTML = phases[4].status;
-      steps.forEach((s, n) => s.classList.toggle('on', n === 3));
-      return;
+    const CURSOR_TIP_X = 4;
+    const CURSOR_TIP_Y = 2;
+
+    function cursorAtButton(btn, offsetX, offsetY) {
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      return {
+        x: btnRect.left + btnRect.width / 2 - cardRect.left - CURSOR_TIP_X + offsetX,
+        y: btnRect.top + btnRect.height / 2 - cardRect.top - CURSOR_TIP_Y + offsetY
+      };
     }
-    function tick() {
-      const p = phases[idx];
+
+    function placeCursor(phaseId) {
+      if (!cursor || !btnCheck) return;
+      let pos;
+      let scale = '';
+      let opacity = '';
+      if (phaseId === 'idle') {
+        pos = cursorAtButton(btnCheck, -64, -36);
+      } else if (phaseId === 'approach' || phaseId === 'checking') {
+        pos = cursorAtButton(btnCheck, 0, 0);
+      } else if (phaseId === 'click') {
+        pos = cursorAtButton(btnCheck, 0, 0);
+        scale = 'scale(0.9)';
+      } else if (phaseId === 'ready' && btnReady) {
+        pos = cursorAtButton(btnReady, 0, 0);
+        opacity = '1';
+      } else {
+        pos = cursorAtButton(btnCheck, 0, 0);
+      }
+      cursor.style.left = Math.round(pos.x) + 'px';
+      cursor.style.top = Math.round(pos.y) + 'px';
+      cursor.style.transform = scale;
+      if (opacity) cursor.style.opacity = opacity;
+      else if (phaseId !== 'checking') cursor.style.opacity = '';
+    }
+
+    function applyPhase(p) {
       card.dataset.phase = p.id;
       if (statusEl && p.status) statusEl.innerHTML = p.status;
-      steps.forEach((s, n) => s.classList.toggle('on', n === p.step));
+      steps.forEach(function (s, n) { s.classList.toggle('on', n === p.step); });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { placeCursor(p.id); });
+      });
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      applyPhase(phases[4]);
+      return;
+    }
+
+    function tick() {
+      const p = phases[idx];
+      applyPhase(p);
       idx = (idx + 1) % phases.length;
       setTimeout(tick, p.duration);
     }
+
     tick();
+    window.addEventListener('resize', function () {
+      placeCursor(card.dataset.phase || 'idle');
+    });
   })();
 
   // Testimonial carousel — click avatar to swap quote, auto-advance every 5s
